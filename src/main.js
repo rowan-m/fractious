@@ -7,8 +7,7 @@ import { Renderer } from './Renderer.js';
 import { WorkerManager } from './WorkerManager.js';
 import { InteractionManager } from './InteractionManager.js';
 import { Fractious } from './Fractious.js';
-import { bindAutoReload } from './autoReload.js';
-import './style.css';
+import { bindAutoReload, registerServiceWorker } from './autoReload.js';
 
 const config = createDefaultConfig();
 const state = createDefaultState();
@@ -79,6 +78,7 @@ function bindViewportFit() {
 // eslint-disable-next-line no-undef
 if (typeof process === 'undefined' || process.env.NODE_ENV !== 'test') {
   bindViewportFit();
+  if (import.meta.env.PROD) registerServiceWorker();
   bindAutoReload(
     () => isInteracting(state) || state.isPendingUpdate || state.workerBusy,
   );

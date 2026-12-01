@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { bindAutoReload } from './autoReload.js';
+import { bindAutoReload, registerServiceWorker } from './autoReload.js';
 
 function createWin({ controlled = true } = {}) {
   const listeners = new Map();
@@ -8,6 +8,7 @@ function createWin({ controlled = true } = {}) {
     listeners.set(key, [...(listeners.get(key) || []), fn]);
   };
   const update = vi.fn();
+  const register = vi.fn().mockResolvedValue({});
   const win = {
     addEventListener: on('win'),
     location: { reload: vi.fn() },
@@ -17,12 +18,30 @@ function createWin({ controlled = true } = {}) {
         controller: controlled ? {} : null,
         addEventListener: on('sw'),
         getRegistration: vi.fn().mockResolvedValue({ update }),
+        register,
       },
     },
   };
   const fire = (key) => (listeners.get(key) || []).forEach((fn) => fn());
-  return { win, fire, update };
+  return { win, fire, update, register };
 }
+
+describe('registerServiceWorker', () => {
+  it('registers /sw.js on window load', () => {
+    const { win, fire, register } = createWin();
+    registerServiceWorker(win);
+    expect(register).not.toHaveBeenCalled();
+
+    fire('win:load');
+    expect(register).toHaveBeenCalledWith('/sw.js');
+  });
+
+  it('does nothing when navigator.serviceWorker is unavailable', () => {
+    const addEventListener = vi.fn();
+    registerServiceWorker({ addEventListener, navigator: {} });
+    expect(addEventListener).not.toHaveBeenCalled();
+  });
+});
 
 describe('bindAutoReload', () => {
   beforeEach(() => vi.useFakeTimers());

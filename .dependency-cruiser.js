@@ -24,6 +24,7 @@ export default {
           'tsconfig\\.json',
           'eslint\\.config\\.js',
           'vite\\.config\\.js',
+          '^src/sw\\.js$',
         ],
       },
       to: {},
