@@ -42,4 +42,14 @@ export default [
       'no-console': ['warn', { allow: ['warn', 'error', 'info'] }],
     },
   },
+  {
+    files: ['src/sw.js'],
+    languageOptions: {
+      globals: {
+        ...globals.serviceworker,
+        __CACHE_NAME__: 'readonly',
+        __ASSETS__: 'readonly',
+      },
+    },
+  },
 ];
