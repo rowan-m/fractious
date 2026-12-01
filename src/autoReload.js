@@ -1,6 +1,14 @@
 const IDLE_MS = 3000;
 const INPUT_EVENTS = ['pointerdown', 'pointermove', 'wheel', 'keydown'];
 
+export function registerServiceWorker(win = window) {
+  const sw = win.navigator?.serviceWorker;
+  if (!sw) return;
+  win.addEventListener('load', () => sw.register('/sw.js').catch(() => {}), {
+    once: true,
+  });
+}
+
 // When a new service worker takes control, the open page keeps running the old
 // code until it is reloaded. The URL holds the whole view, so reload onto the new
 // version as soon as the page is hidden, or once the user has been idle for a moment.
