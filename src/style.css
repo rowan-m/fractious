@@ -378,3 +378,11 @@ kbd {
     display: none;
   }
 }
+
+/* Hide the fullscreen toggle when launched as an installed PWA, while keeping
+   the exit button visible after requestFullscreen() in a browser tab. */
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  :root:not(:fullscreen) .controls fieldset:has(#btn-fullscreen) {
+    display: none;
+  }
+}
