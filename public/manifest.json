@@ -5,7 +5,7 @@
   "name": "Fractious",
   "short_name": "Fractious",
   "scope": ".",
-  "display": "standalone",
+  "display": "fullscreen",
   "start_url": ".",
   "background_color": "#000000",
   "theme_color": "#000000",
