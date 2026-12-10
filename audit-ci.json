@@ -1,4 +1,12 @@
 {
   "$schema": "https://github.com/IBM/audit-ci/raw/main/docs/schema.json",
-  "moderate": true
+  "moderate": true,
+  "allowlist": [
+    {
+      "tar": {
+        "active": true,
+        "notes": "Transitive devDependency of wasm-pack@0.15.1 (^7.5.3); only unpacks the release tarball at install time, and tar@8 breaks stream.pipe(tar.x()) in wasm-pack."
+      }
+    }
+  ]
 }
