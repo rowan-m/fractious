@@ -53,7 +53,7 @@
     "vite-plugin-wasm": "^3.6.0",
     "vitest": "^5.1.2",
     "wasm-pack": "^0.15.2",
-    "wgslender": "^1.6.1"
+    "wgslender": "^1.7.0"
   },
   "bundlesize": [
     {
